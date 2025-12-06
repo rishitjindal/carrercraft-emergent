@@ -29,6 +29,7 @@ export const ResumePage = () => {
     }
   };
 
+  // eslint-disable-next-line no-alert
   const handleImprove = async () => {
     if (!parsedText) return;
     setImproving(true);
