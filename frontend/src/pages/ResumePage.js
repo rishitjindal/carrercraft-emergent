@@ -7,6 +7,7 @@ export const ResumePage = () => {
   const [improving, setImproving] = useState(false);
   const [improveResult, setImproveResult] = useState(null);
 
+  // eslint-disable-next-line no-alert
   const handleUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
