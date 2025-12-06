@@ -3,6 +3,10 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import axios from "axios";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
+import { DashboardLayout } from "@/components/DashboardLayout";
+import { UserOverviewPage } from "@/pages/UserOverviewPage";
+import { ResumePage } from "@/pages/ResumePage";
+import { JobMatcherPage } from "@/pages/JobMatcherPage";
 import "@/App.css";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -220,7 +224,7 @@ const LoginPage = () => {
       const res = await axios.post("/auth/login", { email, password });
       localStorage.setItem("cc_access_token", res.data.access_token);
       localStorage.setItem("cc_refresh_token", res.data.refresh_token);
-      window.location.href = "/app";
+      window.location.href = "/app/overview";
     } catch (err) {
       // eslint-disable-next-line no-alert
       alert("Login failed");
@@ -413,26 +417,24 @@ const ForgotPasswordPage = () => (
   </AuthPageLayout>
 );
 
-const AppShell = () => {
-  // For now, a minimal redirecting shell: in a fuller iteration we'd decode JWT and route by role
-  useEffect(() => {
-    const token = localStorage.getItem("cc_access_token");
-    if (!token) {
-      window.location.href = "/login";
-    }
-  }, []);
-
-  return (
-    <div
-      className="min-h-screen bg-slate-950 text-slate-50 flex items-center justify-center"
-      data-testid="dashboard-placeholder"
-    >
-      <p className="text-sm text-slate-300">
-        Dashboard UI coming in the next iteration. Auth, landing, and core backend are wired.
-      </p>
-    </div>
-  );
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem("cc_access_token");
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
 };
+
+const UserDashboardRoutes = () => (
+  <DashboardLayout>
+    <Routes>
+      <Route path="overview" element={<UserOverviewPage />} />
+      <Route path="resume" element={<ResumePage />} />
+      <Route path="jobs" element={<JobMatcherPage />} />
+      <Route path="*" element={<Navigate to="overview" replace />} />
+    </Routes>
+  </DashboardLayout>
+);
 
 function App() {
   return (
@@ -444,7 +446,14 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/app" element={<AppShell />} />
+          <Route
+            path="/app/*"
+            element={(
+              <ProtectedRoute>
+                <UserDashboardRoutes />
+              </ProtectedRoute>
+            )}
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Toaster />
