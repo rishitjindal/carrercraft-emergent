@@ -10,6 +10,8 @@ export const JobMatcherPage = () => {
     try {
       const res = await axios.post("/matchJobs", {});
       setMatches(res.data.matches || []);
+  // alerts are fine for first MVP, rule disabled intentionally
+
     } catch (err) {
       // eslint-disable-next-line no-alert
       alert("Failed to fetch matches");
