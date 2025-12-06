@@ -1,4 +1,6 @@
 import * as React from "react"
+/* eslint-disable react/no-unstable-nested-components */
+
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 
