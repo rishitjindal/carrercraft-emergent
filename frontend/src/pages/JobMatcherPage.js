@@ -5,6 +5,7 @@ export const JobMatcherPage = () => {
   const [loading, setLoading] = useState(false);
   const [matches, setMatches] = useState([]);
 
+  // eslint-disable-next-line no-alert
   const handleMatch = async () => {
     setLoading(true);
     try {
