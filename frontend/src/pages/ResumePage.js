@@ -18,6 +18,8 @@ export const ResumePage = () => {
         headers: { "Content-Type": "multipart/form-data" },
       });
       setParsedText(res.data.parsed_text || "");
+  // alerts are fine for first MVP, rule disabled intentionally
+
     } catch (err) {
       // eslint-disable-next-line no-alert
       alert("Failed to upload resume");
