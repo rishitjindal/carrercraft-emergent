@@ -7,6 +7,10 @@ import { DashboardLayout } from "@/components/DashboardLayout";
 import { UserOverviewPage } from "@/pages/UserOverviewPage";
 import { ResumePage } from "@/pages/ResumePage";
 import { JobMatcherPage } from "@/pages/JobMatcherPage";
+import { CoverLetterPage } from "@/pages/CoverLetterPage";
+import { InterviewPrepPage } from "@/pages/InterviewPrepPage";
+import { EmailsPage } from "@/pages/EmailsPage";
+import { BillingPage } from "@/pages/BillingPage";
 import "@/App.css";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -431,6 +435,10 @@ const UserDashboardRoutes = () => (
       <Route path="overview" element={<UserOverviewPage />} />
       <Route path="resume" element={<ResumePage />} />
       <Route path="jobs" element={<JobMatcherPage />} />
+      <Route path="cover-letters" element={<CoverLetterPage />} />
+      <Route path="interview" element={<InterviewPrepPage />} />
+      <Route path="emails" element={<EmailsPage />} />
+      <Route path="billing" element={<BillingPage />} />
       <Route path="*" element={<Navigate to="overview" replace />} />
     </Routes>
   </DashboardLayout>
