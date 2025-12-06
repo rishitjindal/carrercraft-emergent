@@ -778,6 +778,46 @@ async def list_jobs() -> List[JobRecord]:
     return [JobRecord(**d) for d in docs]
 
 
+
+
+# User overview
+
+
+@api_router.get("/user/overview")
+async def user_overview(current_user: dict = Depends(get_current_user)) -> dict:
+    user_id = current_user["id"]
+
+    resume_count = await db.resumes.count_documents({"user_id": user_id})
+    latest_resume = await db.resumes.find_one(
+        {"user_id": user_id}, sort=[("created_at", -1)]
+    )
+    ats_score = (latest_resume or {}).get("ats_score")
+
+    application_count = await db.matches.count_documents(
+        {"user_id": user_id, "status": {"$ne": "saved"}}
+    )
+    interview_count = await db.matches.count_documents(
+        {"user_id": user_id, "status": "interview"}
+    )
+
+    sub = await db.subscriptions.find_one({"user_id": user_id}, sort=[("created_at", -1)])
+    plan = (sub or {}).get("plan", "free")
+
+    activities = (
+        await db.activities.find({"user_id": user_id}, {"_id": 0})
+        .sort("timestamp", -1)
+        .to_list(20)
+    )
+
+    return {
+        "resume_count": resume_count,
+        "latest_ats_score": ats_score,
+        "application_count": application_count,
+        "interview_count": interview_count,
+        "plan": plan,
+        "activities": activities,
+    }
+
 # Emails (simple log listing)
 
 
